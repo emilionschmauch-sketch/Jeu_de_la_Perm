@@ -432,6 +432,7 @@ for (let td of document.querySelectorAll('td')) {
                 if (est_sacrifice_ouverture(Array.from(cases))){
                     figure_realise(Array.from(cases), firstContent);
                     destruction=0;
+                    ouverture=0;
                     joueurSacrifice = firstContent;
                     for (let td of document.querySelectorAll('td')) {
                     td.removeEventListener('click', jouerClick);
