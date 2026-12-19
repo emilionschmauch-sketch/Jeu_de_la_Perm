@@ -58,6 +58,7 @@
             if(element.textContent === " "){
                 let skip=false;
                 if(j1<=j2 && !(element.style.backgroundColor === "gold")){
+                    deSelectionner();
                     element.textContent=skin_j2;
                     droit_2points_j2=true;
                     droit_1pfigure_j1=true;
@@ -85,6 +86,7 @@
                     
                 }
                 else if(j2<j1 && !(element.style.backgroundColor === "purple") && skip===false){
+                    deSelectionner();
                     element.textContent=skin_j1;
                     j2++;
                     if (est_victoire(skin_j1)) {
@@ -265,18 +267,18 @@ for (let td of document.querySelectorAll('td')) {
                 if (est_troisfermés(Array.from(cases))){
                     figure_realise(Array.from(cases), firstContent);
                     if (firstContent == skin_j2){
-                        j1-=4;
-                        document.getElementById('coups-j2').textContent = parseInt(document.getElementById('coups-j2').textContent) + 4;
+                        j1-=3;
+                        document.getElementById('coups-j2').textContent = parseInt(document.getElementById('coups-j2').textContent) + 3;
                     }
                     else if (firstContent == skin_j1){
-                        j2-=4;
-                        document.getElementById('coups-j1').textContent = parseInt(document.getElementById('coups-j1').textContent) + 4;
+                        j2-=3;
+                        document.getElementById('coups-j1').textContent = parseInt(document.getElementById('coups-j1').textContent) + 3;
                     }
-                    fermés_restants=4;
+                    fermés_restants=3;
                 }
             
                 else {
-                    alert("Les points ne forment pas la figure des +4 fermés");
+                    alert("Les points ne forment pas la figure des +3 fermés");
                 }
             }
             if (document.getElementById('selectionner').value == "7"){
