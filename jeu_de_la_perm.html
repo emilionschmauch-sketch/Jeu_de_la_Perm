@@ -1,0 +1,52 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Jeu de la Perm</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <div class="flex-container">
+    <div class="items">
+        <input style="height:50px; width:50px; background: none; border: none; font-size: 50px; font-weight: bold;" value="O" id="skin_j1">
+        <p style="font-size: 30px;">Coups restants : </p>
+        <p id="coups-j1"style="font-size: 40px;">1</p>
+        <p style="font-size: 30px; display:none" id="t_reservations-j1">Réservations restantes : </p>
+        <p id="reservations-j1"style="font-size: 40px; display:none">0</p>
+    </div>
+    <div class="items">
+    <h1>Jeu de la Perm</h1>
+    <h3>Réalisé par Emilion SCHMAUCH</h3>
+    <input type="number" id="ligne" value="15" min="8" max="50">
+    <input type="number" id="colonne" value="15" min="8" max="50">
+    <button id="generer" onclick="genererGrille()">Générer la grille</button>
+    <br><br>
+    <div id="grille"></div>
+    <br>
+    <select id="selectionner" onchange="selectionner()" style="width: 180px; height : 35px; font-size: 20px;">
+        <option value="" selected>Faire une figure</option>
+        <option value="1">+2 points</option>
+        <option value="2">Transformation</option>
+        <option value="3">1 point/figure</option>
+        <option value="4">Réservation</option>
+        <option value="5">Rase-board</option>
+        <option value="6">+4 fermés</option>
+        <option value="7">Réservation/figure</option>
+        <option value="8">Destruction</option>
+        <option value="9">Sacrifice pour ouverture</option>
+    </select>
+    <button id="deselectionner" onclick="deSelectionner()">Désélectionner</button>
+    <button id="erreur" onclick="document.querySelectorAll('td').forEach(td => { if (td.classList.contains('selectionner')) { td.textContent=' '; } });">Retirer des points</button>
+    <button id="aide" onclick="AfficherAide()">Aide-mémoire</button>    
+</div>
+    <div class="items">
+        <input style="height:50px; width:50px; background: none; border: none; font-size: 50px; font-weight: bold;" value="X" id="skin_j2" >
+        <p style="font-size: 30px;">Coups restants :</p>
+        <p id="coups-j2"style="font-size: 40px;">0</p>
+        <p style="font-size: 30px; display:none" id="t_reservations-j2">Réservations restantes : </p>
+        <p id="reservations-j2"style="font-size: 40px; display:none">0</p>
+    </div>
+</div>
+<img id="aide-mémoire" src="aide-memoire.png" alt="Aide-mémoire" style="width: 100%; max-width: 800px; height: auto; position :absolute; top: 100px; left: 50%; transform: translateX(-50%); display: none;">
+<script src="script.js"></script>
+</body>
+</html>
