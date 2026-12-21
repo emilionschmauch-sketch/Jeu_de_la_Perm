@@ -55,11 +55,15 @@
         }
         
         function jouer(element){
-            if(element.textContent === " "){
+            if(element.textContent === " " || element.textContent === "∞"){
+                const reservationInfini = element.textContent === "∞";
                 let skip=false;
                 if(j1<=j2 && !(element.style.backgroundColor === "gold")){
                     deSelectionner();
                     element.textContent=skin_j2;
+                    if (reservationInfini) {
+                        element.classList.add("reservation-infinie-remplie");
+                    }
                     droit_2points_j2=true;
                     droit_1pfigure_j1=true;
                     j1++;
@@ -88,6 +92,9 @@
                 else if(j2<j1 && !(element.style.backgroundColor === "purple") && skip===false){
                     deSelectionner();
                     element.textContent=skin_j1;
+                    if (reservationInfini) {
+                        element.classList.add("reservation-infinie-remplie");
+                    }
                     j2++;
                     if (est_victoire(skin_j1)) {
                         for (let td of document.querySelectorAll('td')) {
@@ -254,7 +261,7 @@ for (let td of document.querySelectorAll('td')) {
             if (document.getElementById('selectionner').value == "5"){
                 if (est_rase_board(Array.from(cases))){
                     document.querySelectorAll('td.utilisé').forEach(td => {
-                        td.textContent = " ";
+                        viderPoint(td);
                         td.classList.remove("utilisé");
                     });
                     figure_realise(Array.from(cases), firstContent);
@@ -651,9 +658,7 @@ function reservationClickInfini(e){
                  else {
            for (let td of document.querySelectorAll('td')){
             td.removeEventListener('click', reservationClickInfini);
-            if (td.textContent === " ") {
             td.addEventListener('click', jouerClick);
-            }
         }
         reservation=1;
             document.getElementById('reservations-j2').textContent = parseInt(document.getElementById('reservations-j2').textContent) - 1;
@@ -679,9 +684,7 @@ function reservationClickInfini(e){
                  else {
            for (let td of document.querySelectorAll('td')){
             td.removeEventListener('click', reservationClickInfini);
-            if (td.textContent === " ") {
             td.addEventListener('click', jouerClick);
-            }
         }
         reservation=1;
             document.getElementById('reservations-j1').textContent = parseInt(document.getElementById('reservations-j1').textContent) - 1;
@@ -713,11 +716,20 @@ function destructionClick(e){
     }
 }}
 function destruction2(td){
-    td.textContent = " ";
+    viderPoint(td);
     td.classList.remove("utilisé");
     setTimeout(() => {
         td.classList.remove("selectionner");
     }, 1);
+}
+function viderPoint(td){
+    if (td.classList.contains("reservation-infinie-remplie")) {
+        td.textContent = "∞";
+        td.classList.remove("reservation-infinie-remplie");
+    }
+    else {
+        td.textContent = " ";
+    }
 }
 function sacrificeClick(e){
     if (e.currentTarget.textContent === joueurSacrifice) {

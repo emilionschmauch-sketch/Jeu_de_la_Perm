@@ -33,6 +33,9 @@ body {
         .utilisé {
             color : red;
         }
+        td.reservation-infinie-remplie {
+            font-weight: bold;
+        }
         .flex-container {
             display: flex;
             justify-content: center;
