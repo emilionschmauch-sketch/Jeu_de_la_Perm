@@ -1,4 +1,3 @@
-
         let j1=1;
         let j2=0;
         let joueurTransformation = null;
@@ -65,7 +64,6 @@
                         element.classList.add("reservation-infinie-remplie");
                     }
                     droit_2points_j2=true;
-                    droit_1pfigure_j1=true;
                     j1++;
                     if (est_victoire(skin_j2)) {
                         for (let td of document.querySelectorAll('td')) {
@@ -95,6 +93,7 @@
                     if (reservationInfini) {
                         element.classList.add("reservation-infinie-remplie");
                     }
+                    droit_2points_j1=true;
                     j2++;
                     if (est_victoire(skin_j1)) {
                         for (let td of document.querySelectorAll('td')) {
@@ -643,62 +642,44 @@ function reservationClick(e){
 }
 
 function reservationClickInfini(e){
-    
-    if (e.currentTarget.textContent === " "){
-        e.currentTarget.textContent="∞";
-        if (joueurReservation === skin_j2){
-            if (e.currentTarget.style.backgroundColor !== "purple") {
-                if (e.currentTarget.style.backgroundColor !== "gold") {
-                e.currentTarget.style.backgroundColor = "purple";
-                if (reservation < nb_resa){
-            reservation++;
-            document.getElementById('reservations-j2').textContent = parseInt(document.getElementById('reservations-j2').textContent) - 1;
-            
-                }
-                 else {
-           for (let td of document.querySelectorAll('td')){
-            td.removeEventListener('click', reservationClickInfini);
-            td.addEventListener('click', jouerClick);
-        }
-        reservation=1;
-            document.getElementById('reservations-j2').textContent = parseInt(document.getElementById('reservations-j2').textContent) - 1;
-            setTimeout(() => {
-                document.getElementById("reservations-j2").style.display = 'none';
-                document.getElementById("t_reservations-j2").style.display = 'none';
-            }, 500);
-        
+    const cell = e.currentTarget;
+    if (cell.textContent !== " " || (joueurReservation !== skin_j1 && joueurReservation !== skin_j2)) {
+        return;
     }
-            }
-            
-        }
+
+    const couleurAdverse = joueurReservation === skin_j2 ? "gold" : "purple";
+    const couleurPropre = joueurReservation === skin_j2 ? "purple" : "gold";
+
+    if (cell.style.backgroundColor === couleurAdverse) {
+        cell.style.backgroundColor = "";
+        consommerReservationInfini();
+        return;
     }
-        else if (joueurReservation === skin_j1){
-            if (e.currentTarget.style.backgroundColor !== "gold") {
-                if (e.currentTarget.style.backgroundColor !== "purple") {
-                e.currentTarget.style.backgroundColor = "gold";
-                if (reservation < nb_resa){
-            reservation++;
-            document.getElementById('reservations-j1').textContent = parseInt(document.getElementById('reservations-j1').textContent) - 1;
-            
-                }
-                 else {
-           for (let td of document.querySelectorAll('td')){
-            td.removeEventListener('click', reservationClickInfini);
-            td.addEventListener('click', jouerClick);
-        }
-        reservation=1;
-            document.getElementById('reservations-j1').textContent = parseInt(document.getElementById('reservations-j1').textContent) - 1;
-            setTimeout(() => {
-                document.getElementById("reservations-j1").style.display = 'none';
-                document.getElementById("t_reservations-j1").style.display = 'none';
-            }, 500);
-        
-    }
-            }
-            
-        }
-    }
+
+    cell.textContent = "∞";
+    cell.style.backgroundColor = couleurPropre;
+    consommerReservationInfini();
 }
+
+function consommerReservationInfini(){
+    const joueurId = joueurReservation === skin_j2 ? "j2" : "j1";
+    const compteur = document.getElementById(`reservations-${joueurId}`);
+    compteur.textContent = parseInt(compteur.textContent) - 1;
+
+    if (reservation < nb_resa) {
+        reservation++;
+        return;
+    }
+
+    for (let td of document.querySelectorAll('td')){
+        td.removeEventListener('click', reservationClickInfini);
+        td.addEventListener('click', jouerClick);
+    }
+    reservation=1;
+    setTimeout(() => {
+        document.getElementById(`reservations-${joueurId}`).style.display = 'none';
+        document.getElementById(`t_reservations-${joueurId}`).style.display = 'none';
+    }, 500);
 }
 
 function destructionClick(e){
